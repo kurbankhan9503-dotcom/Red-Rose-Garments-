@@ -742,18 +742,7 @@
         badgeType: "popular",
         image: "1796907085941.png",
         backImage: "1796907275194.png"
-      },
-      {
-        id: 116,
-        title: "Boys Messi #10 Sweatshirt – Back Print Design (Sky Blue)",
-        category: "kids",
-        desc: "Stylish back graphic & sleeve print Messi sweatshirt set with black cargo joggers. (Umar: 1 se 4 Saal).",
-        price: 750,
-        oldPrice: 999,
-        badge: "Back Print",
-        badgeType: "sale",
-        image: "messi-blue-back.png"
-      }
+            }
     ];
 
     let currentCategory = 'all';
@@ -773,12 +762,17 @@
 
       list.forEach(item => {
         const discount = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
+        const toggleBtnHtml = item.backImage
+          ? `<button type="button" onclick="toggleCardView(event, this, '${item.image}', '${item.backImage}')" style="position:absolute; bottom:10px; right:10px; background:rgba(15,23,42,0.88); color:#fff; border:1px solid rgba(255,255,255,0.35); padding:6px 12px; border-radius:20px; font-size:0.75rem; font-weight:700; cursor:pointer; z-index:3; box-shadow:0 4px 10px rgba(0,0,0,0.25);">🔄 Back Dekhein</button>`
+          : "";
+
         const card = document.createElement("div");
         card.className = "product-card";
         card.innerHTML = `
           <div class="card-img-holder">
             <span class="product-badge ${item.badgeType}">${item.badge}</span>
-            <img src="${item.image}" alt="${item.title}" loading="lazy" onclick="openPhotoModal('${item.image}')" />
+            <img src="${item.image}" alt="${item.title}" loading="lazy" onclick="openPhotoModal(this.src)" />
+            ${toggleBtnHtml}
           </div>
           <div class="card-body">
             <div class="card-cat">${item.category}</div>
@@ -801,6 +795,24 @@
         `;
         grid.appendChild(card);
       });
+    }
+
+    function toggleCardView(event, btn, frontSrc, backSrc) {
+      event.stopPropagation();
+      const holder = btn.closest(".card-img-holder");
+      const img = holder.querySelector("img");
+      const showingBack = btn.getAttribute("data-back") === "true";
+      if (!showingBack) {
+        img.src = backSrc;
+        btn.setAttribute("data-back", "true");
+        btn.style.background = "#e11d48";
+        btn.innerHTML = "🔄 Front Dekhein";
+      } else {
+        img.src = frontSrc;
+        btn.setAttribute("data-back", "false");
+        btn.style.background = "rgba(15,23,42,0.88)";
+        btn.innerHTML = "🔄 Back Dekhein";
+      }
     }
 
     function setCategory(cat, btn) {
