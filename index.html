@@ -4,23 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Red Rose Garments - Online Store & Video Shopping</title>
-  
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <style>
     :root {
       --primary: #25D366;
       --primary-dark: #128C7E;
       --accent: #e11d48;
-      --accent-soft: #fff1f2;
-      --video-btn: #8b5cf6;
-      --video-btn-hover: #7c3aed;
       --dark: #0f172a;
       --slate: #64748b;
       --light-bg: #f8fafc;
@@ -46,7 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Strip */
     .top-bar {
       background: linear-gradient(90deg, #0f172a, #1e293b);
       color: #f8fafc;
@@ -60,7 +51,6 @@
       font-weight: 700;
     }
 
-    /* Header */
     header {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
@@ -154,7 +144,6 @@
       padding: 2px 7px;
     }
 
-    /* Main Store Banner */
     .banner-wrapper {
       max-width: 1240px;
       margin: 18px auto 14px;
@@ -174,7 +163,6 @@
       object-fit: cover;
     }
 
-    /* Video Call CTA Strip */
     .video-strip {
       max-width: 1240px;
       margin: 0 auto 24px;
@@ -201,7 +189,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,7 +221,6 @@
       transform: scale(1.04);
     }
 
-    /* Main Container & Filters */
     .main-container {
       max-width: 1240px;
       margin: auto;
@@ -255,7 +242,9 @@
       padding-bottom: 4px;
       scrollbar-width: none;
     }
-    .category-scroll::-webkit-scrollbar { display: none; }
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
 
     .cat-pill {
       background: #ffffff;
@@ -276,7 +265,6 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
 
-    /* Product Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -421,7 +409,6 @@
       text-decoration: none;
     }
 
-    /* Floating WhatsApp Button */
     .float-wa-btn {
       position: fixed;
       bottom: 22px;
@@ -440,7 +427,6 @@
       z-index: 1000;
     }
 
-    /* Cart Drawer */
     .cart-drawer-overlay {
       position: fixed;
       inset: 0;
@@ -450,7 +436,10 @@
       visibility: hidden;
       transition: all 0.25s;
     }
-    .cart-drawer-overlay.active { opacity: 1; visibility: visible; }
+    .cart-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
     .cart-drawer {
       position: fixed;
       top: 0;
@@ -465,7 +454,9 @@
       flex-direction: column;
       transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .cart-drawer.active { right: 0; }
+    .cart-drawer.active {
+      right: 0;
+    }
     .drawer-top {
       padding: 18px 20px;
       border-bottom: 1px solid var(--border);
@@ -473,10 +464,33 @@
       justify-content: space-between;
       align-items: center;
     }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 18px; }
-    .drawer-bottom { padding: 18px; border-top: 1px solid var(--border); background: #f8fafc; }
-    .field-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
-    .btn-checkout { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .drawer-bottom {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-checkout {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     @media (max-width: 768px) {
       .video-strip-content { text-align: left; }
@@ -488,12 +502,10 @@
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
   <div class="top-bar">
-    🎉 <span>NAYA STOCK AA GAYA:</span> 150+ Kids Wear, Sarees & Cotton Suits Live | Direct WhatsApp Order
+    🎉 <span>NAYA STOCK LIVE:</span> Boys Messi #10 Sets, Designer Sarees & Cotton Suits | Direct WhatsApp Order
   </div>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand-logo">
@@ -514,14 +526,12 @@
     </div>
   </header>
 
-  <!-- Store Main Banner -->
   <div class="banner-wrapper">
     <div class="banner-card">
       <img src="IMG-20260201-WA0011.jpg" alt="Red Rose Garments Banner" />
     </div>
   </div>
 
-  <!-- Video Call Shopping Strip -->
   <div class="video-strip">
     <div class="video-strip-content">
       <div class="video-info">
@@ -537,7 +547,6 @@
     </div>
   </div>
 
-  <!-- Main Catalog -->
   <main class="main-container">
     <div class="filter-section">
       <div class="category-scroll">
@@ -548,11 +557,9 @@
       </div>
     </div>
 
-    <!-- Products Grid -->
     <div class="products-grid" id="productsGrid"></div>
   </main>
 
-  <!-- Footer & Copyright Section -->
   <footer style="background: #0f172a; color: #94a3b8; padding: 40px 18px 25px; border-top: 1px solid #1e293b;">
     <div style="max-width: 1240px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left; padding-bottom: 30px; border-bottom: 1px solid #1e293b;">
       <div>
@@ -560,7 +567,7 @@
           🌹 RED ROSE GARMENTS
         </h3>
         <p style="font-size: 0.85rem; line-height: 1.6; color: #94a3b8; margin-bottom: 14px;">
-          Wholesale rates par shaadi, party aur daily wear sarees, suit material aur kids wear ka vishwasniya showroom.
+          Sahi aur kifayati daamon par shaadi, party aur daily wear sarees, suit material aur kids wear ka vishwasniya family showroom.
         </p>
         <div style="font-size: 0.82rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px;">
           <span><i class="fas fa-clock" style="color: #fb7185; margin-right: 6px;"></i> Timing: 9:00 AM – 8:30 PM</span>
@@ -597,17 +604,15 @@
 
     <div style="max-width: 1240px; margin: auto; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: #64748b;">
       <div>© 2026 <strong>Red Rose Garments</strong>. All Rights Reserved.</div>
-      <div>Retail & Wholesale Clothing Store | Barwadih (Latehar)</div>
+      <div>Only Retail Clothing Store | Barwadih (Latehar)</div>
     </div>
   </footer>
 
-  <!-- Photo Fullscreen Popup Modal -->
   <div id="photoModal" onclick="closePhotoModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; padding:15px; cursor:pointer;">
     <span style="position:absolute; top:18px; right:24px; color:#fff; font-size:32px; font-weight:bold; cursor:pointer;">✕</span>
     <img id="modalImg" src="" style="max-width:95%; max-height:85vh; border-radius:12px; object-fit:contain; box-shadow:0 10px 30px rgba(0,0,0,0.5);" />
   </div>
 
-  <!-- Cart Drawer -->
   <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCart()"></div>
   <div class="cart-drawer" id="cartDrawer">
     <div class="drawer-top">
@@ -626,12 +631,10 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp -->
   <a href="https://wa.me/918766278943?text=Namaste!%20Mujhe%20Red%20Rose%20Garments%20ka%20stock%20dekhna%20hai." target="_blank" class="float-wa-btn">
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- Script Logic -->
   <script>
     const STORE_CONFIG = {
       storeName: "Red Rose Garments",
@@ -680,7 +683,7 @@
         desc: "Lightweight soft georgette printed daily wear saree in premium box pack.",
         price: 499,
         oldPrice: 750,
-        badge: "Budget Choice",
+     badge: "Budget Choice",
         badgeType: "popular",
         image: "IMG_20260903_002601.jpg"
       },
@@ -716,7 +719,7 @@
         badge: "Budget Pick",
         badgeType: "popular",
         image: "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=600&q=80"
-      }‚
+      },
       {
         id: 114,
         title: "Boys Messi #10 Sweatshirt & Cargo Set (Teal Green)",
@@ -760,7 +763,7 @@
       if (!grid) return;
       grid.innerHTML = "";
 
-      let list = PRODUCTS.filter(p => {
+      const list = PRODUCTS.filter(p => {
         const matchesCategory = (currentCategory === 'all' || p.category.toLowerCase() === currentCategory.toLowerCase());
         const matchesSearch = p.title.toLowerCase().includes(currentSearch.toLowerCase()) || 
                               p.desc.toLowerCase().includes(currentSearch.toLowerCase());
@@ -843,7 +846,6 @@
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
     }
 
-    // Auto run on page load
     renderCatalog();
   </script>
 </body>
